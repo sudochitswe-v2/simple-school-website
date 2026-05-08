@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to Excellence Academy - A modern school dedicated to fostering innovation and creativity.">
+    <title>Excellence Academy | Modern School Website</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* 
+        -----------------------------------------
+        1. DESIGN SYSTEM & VARIABLES
+        -----------------------------------------
+        */
+        :root {
+            --primary-blue: #2563eb;
+            --primary-dark: #1e40af;
+            --accent-blue: #dbeafe;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --bg-light: #f8fafc;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --primary-blue: #3b82f6;
+            --primary-dark: #60a5fa;
+            --bg-light: #0f172a;
+            --white: #1e293b;
+            --text-main: #f1f5f9;
+            --text-light: #94a3b8;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* 
+        -----------------------------------------
+        2. HEADER & NAVIGATION
+        -----------------------------------------
+        */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* 
+        -----------------------------------------
+        3. HERO SECTION
+        -----------------------------------------
+        */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: white;
+            padding: 13px 33px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid white;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+        }
+
+        /* 
+        -----------------------------------------
+        4. ABOUT SECTION
+        -----------------------------------------
+        */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .section-title .underline {
+            width: 80px;
+            height: 4px;
+            background: var(--primary-blue);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .facilities-list {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .facility-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .facility-item i {
+            color: var(--primary-blue);
+        }
+
+        /* 
+        -----------------------------------------
+        5. COURSES SECTION
+        -----------------------------------------
+        */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-img img {
+            transform: scale(1.1);
+        }
+
+        .course-info {
+            padding: 25px;
+        }
+
+        .course-info h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .course-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* 
+        -----------------------------------------
+        6. COUNTER SECTION
+        -----------------------------------------
+        */
+        .counters {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .counters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        .counter-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .counter-item h2 {
+            font-size: 3rem;
+            margin-bottom: 5px;
+        }
+
+        .counter-item p {
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 
+        -----------------------------------------
+        7. TESTIMONIALS SECTION
+        -----------------------------------------
+        */
+        .testimonials {
+            background: var(--bg-light);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-item {
+            min-width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid var(--primary-blue);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        .testimonial-author h4 {
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        /* 
+        -----------------------------------------
+        8. CONTACT SECTION
+        -----------------------------------------
+        */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-item i {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 
+        -----------------------------------------
+        9. FOOTER
+        -----------------------------------------
+        */
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* 
+        -----------------------------------------
+        10. ANIMATIONS & RESPONSIVENESS
+        -----------------------------------------
+        */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .animate-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 2.8rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 40px;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .btn-secondary { margin-left: 0; margin-top: 15px; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Header / Navbar -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EXCELLENCE</span>
+                </div>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button id="theme-toggle" title="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Shape Your Future With Quality Education</h1>
+                <p>Welcome to Excellence Academy, where we nurture talent and inspire innovation. Our mission is to empower students with the knowledge and skills needed for a bright future.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn-primary">Apply Now</a>
+                    <button id="explore-btn" class="btn-secondary">Explore More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Our School</h2>
+                <div class="underline"></div>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=800" alt="School Campus">
+                </div>
+                <div class="about-text animate-on-scroll">
+                    <h3>Empowering Minds Since 1995</h3>
+                    <p>Excellence Academy is a leading educational institution known for its academic rigour and holistic development approach. We believe in creating an environment where every student can thrive.</p>
+                    
+                    <div class="facilities-list">
+                        <div class="facility-item"><i class="fas fa-check-circle"></i> Modern Science Labs</div>
+                        <div class="facility-item"><i class="fas fa-check-circle"></i> Digital Library</div>
+                        <div class="facility-item"><i class="fas fa-check-circle"></i> Sports Complex</div>
+                        <div class="facility-item"><i class="fas fa-check-circle"></i> Art & Music Studio</div>
+                        <div class="facility-item"><i class="fas fa-check-circle"></i> Smart Classrooms</div>
+                        <div class="facility-item"><i class="fas fa-check-circle"></i> Career Counseling</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counter Section -->
+    <section class="counters">
+        <div class="container">
+            <div class="counters-grid">
+                <div class="counter-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2 class="counter" data-target="2500">0</h2>
+                    <p>Students</p>
+                </div>
+                <div class="counter-item">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h2 class="counter" data-target="150">0</h2>
+                    <p>Teachers</p>
+                </div>
+                <div class="counter-item">
+                    <i class="fas fa-book"></i>
+                    <h2 class="counter" data-target="45">0</h2>
+                    <p>Courses</p>
+                </div>
+                <div class="counter-item">
+                    <i class="fas fa-award"></i>
+                    <h2 class="counter" data-target="85">0</h2>
+                    <p>Awards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Popular Courses</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card animate-on-scroll">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800" alt="Science">
+                    </div>
+                    <div class="course-info">
+                        <h3>Advanced Science</h3>
+                        <p>Dive deep into the world of physics, chemistry, and biology with our state-of-the-art laboratory facilities.</p>
+                        <a href="#" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card animate-on-scroll" style="transition-delay: 0.1s;">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" alt="Robotics">
+                    </div>
+                    <div class="course-info">
+                        <h3>Robotics & AI</h3>
+                        <p>Prepare for the future by learning to build robots and understanding Artificial Intelligence concepts.</p>
+                        <a href="#" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&q=80&w=800" alt="Arts">
+                    </div>
+                    <div class="course-info">
+                        <h3>Creative Arts</h3>
+                        <p>Unleash your creativity through painting, sculpture, and digital design in our dedicated art studios.</p>
+                        <a href="#" class="btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Students Say</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="testimonial-slider animate-on-scroll">
+                <div class="testimonial-track" id="testimonial-track">
+                    <div class="testimonial-item">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=200" alt="Student" class="testimonial-img">
+                        <p class="testimonial-text">"Excellence Academy has changed my life. The teachers are incredibly supportive and the facilities are world-class. I feel prepared for any challenge."</p>
+                        <div class="testimonial-author">
+                            <h4>Sarah Johnson</h4>
+                            <p>Grade 12 Student</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-item">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=200" alt="Student" class="testimonial-img">
+                        <p class="testimonial-text">"The Robotics program is amazing! I've learned so much about coding and engineering. It's the best place for tech-loving students."</p>
+                        <div class="testimonial-author">
+                            <h4>David Chen</h4>
+                            <p>Grade 10 Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+                <div class="underline"></div>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info animate-on-scroll">
+                    <h3>Contact Information</h3>
+                    <p>Have questions? We'd love to hear from you. Send us a message or visit us at our campus.</p>
+                    
+                    <div class="info-list">
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Location</h4>
+                                <p>123 Education Lane, Academic City, ST 54321</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Phone</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@excellenceacademy.edu</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form animate-on-scroll">
+                    <form id="school-contact-form">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="Enter your name">
+                            <span class="error-msg" id="name-error">Please enter your name</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                            <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" class="form-control">
+                                <option value="">Select a subject</option>
+                                <option value="admission">Admissions</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="events">Events</option>
+                            </select>
+                            <span class="error-msg" id="subject-error">Please select a subject</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" rows="5" placeholder="How can we help you?"></textarea>
+                            <span class="error-msg" id="message-error">Please enter your message</span>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="footer-logo">EXCELLENCE ACADEMY</span>
+                    <p>Nurturing the leaders of tomorrow through excellence in education, innovation, and character building.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#courses">Our Courses</a></li>
+                        <li><a href="#contact">Admissions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Parent's Area</a></li>
+                        <li><a href="#">School Calendar</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Newsletter</h4>
+                    <p>Stay updated with our latest news and events.</p>
+                    <div style="margin-top: 15px; display: flex; gap: 5px;">
+                        <input type="email" class="form-control" placeholder="Your email" style="padding: 8px;">
+                        <button class="btn-primary" style="padding: 8px 15px; border-radius: 8px;">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 Excellence Academy. All Rights Reserved. Designed for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Features -->
+    <script>
+        /* 
+        -----------------------------------------
+        1. THEME TOGGLE (DARK/LIGHT MODE)
+        -----------------------------------------
+        */
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        /* 
+        -----------------------------------------
+        2. MOBILE MENU TOGGLE
+        -----------------------------------------
+        */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const menuIcon = mobileMenuBtn.querySelector('i');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-times');
+        });
+
+        // Close menu when link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const menuIcon = mobileMenuBtn.querySelector('i');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-times');
+            });
+        });
+
+        /* 
+        -----------------------------------------
+        3. EXPLORE MORE BUTTON
+        -----------------------------------------
+        */
+        const exploreBtn = document.getElementById('explore-btn');
+        exploreBtn.addEventListener('click', () => {
+            alert('Welcome to Excellence Academy! Explore our wide range of courses and state-of-the-art facilities.');
+        });
+
+        /* 
+        -----------------------------------------
+        4. FORM VALIDATION
+        -----------------------------------------
+        */
+        const contactForm = document.getElementById('school-contact-form');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            // Simple validation logic
+            const fields = ['name', 'email', 'subject', 'message'];
+            
+            fields.forEach(field => {
+                const input = document.getElementById(field);
+                const error = document.getElementById(`${field}-error`);
+                
+                if (!input.value.trim()) {
+                    error.style.display = 'block';
+                    input.style.borderColor = '#ef4444';
+                    isValid = false;
+                } else {
+                    error.style.display = 'none';
+                    input.style.borderColor = '#ddd';
+                }
+
+                // Email format check
+                if (field === 'email' && input.value.trim()) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(input.value)) {
+                        error.style.display = 'block';
+                        error.textContent = 'Please enter a valid email format';
+                        input.style.borderColor = '#ef4444';
+                        isValid = false;
+                    }
+                }
+            });
+
+            if (isValid) {
+                alert('Thank you for your message! We will get back to you shortly.');
+                contactForm.reset();
+            }
+        });
+
+        /* 
+        -----------------------------------------
+        5. ANIMATED COUNTERS
+        -----------------------------------------
+        */
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 1);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        /* 
+        -----------------------------------------
+        6. SCROLL ANIMATIONS (Intersection Observer)
+        -----------------------------------------
+        */
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // If the counters section is visible, start the counters
+                    if (entry.target.classList.contains('counters')) {
+                        startCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, .counters').forEach(el => {
+            observer.observe(el);
+        });
+
+        /* 
+        -----------------------------------------
+        7. TESTIMONIAL SLIDER
+        -----------------------------------------
+        */
+        const track = document.getElementById('testimonial-track');
+        let currentSlide = 0;
+        const totalSlides = 2;
+
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }, 5000);
+
+        /* 
+        -----------------------------------------
+        8. STICKY HEADER ON SCROLL
+        -----------------------------------------
+        */
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.padding = '0';
+                header.style.background = 'var(--white)';
+            } else {
+                header.style.padding = '10px 0';
+            }
+        });
+
+    </script>
+</body>
+</html>
